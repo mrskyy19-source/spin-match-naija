@@ -100,11 +100,10 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- ENTERPRISE TOP NAVIGATION HEADER WITH WORKSPACE AUTH & NAVIGATION -->
+  <!-- ENTERPRISE TOP NAVIGATION HEADER -->
   <!-- ===================================================================== -->
   <header class="bg-[#0d1017]/95 backdrop-blur-md border-b border-[#232838] sticky top-0 z-50">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <div class="flex items-center gap-2.5 shrink-0 text-left group">
           <button onclick="switchWorkspace('studio')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition cursor-pointer">
@@ -113,7 +112,7 @@
           <div class="leading-tight">
             <div class="font-black text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
               <span onclick="switchWorkspace('studio')" class="cursor-pointer">CineFlow</span>
-              <button id="enterpriseModeBadge" onclick="toggleEnterprisePureMode()" title="Toggle Enterprise Pure Mode (hides Creator Lounge for B2B studio demos)" class="text-[10px] font-extrabold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-500/40 px-1.5 py-0.5 rounded uppercase cursor-pointer transition">
+              <button id="enterpriseModeBadge" onclick="toggleEnterprisePureMode()" title="Toggle Enterprise Pure Mode" class="text-[10px] font-extrabold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-500/40 px-1.5 py-0.5 rounded uppercase cursor-pointer transition">
                 Enterprise
               </button>
             </div>
@@ -121,7 +120,6 @@
           </div>
         </div>
 
-        <!-- Primary Navigation -->
         <nav class="hidden md:flex items-center gap-1 text-xs font-bold">
           <button id="topNav-studio" onclick="switchWorkspace('studio')" class="px-3 py-2 rounded-lg bg-indigo-600 text-white shadow-sm cursor-pointer transition flex items-center gap-1.5">
             <span>🎬</span> Studio
@@ -150,7 +148,6 @@
         </nav>
       </div>
 
-      <!-- Right Enterprise Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="currencyToggleBtn" onclick="toggleCurrency()" title="Switch Display Currency (EUR / NGN)" class="hidden xl:flex items-center gap-1 bg-[#161a26] hover:bg-[#1e2436] border border-[#2a3145] px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-200 cursor-pointer transition">
           <span id="currFlag">🇪🇺</span>
@@ -182,7 +179,7 @@
             <div id="authUserAvatar" class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 text-white font-black text-[11px] flex items-center justify-center">BI</div>
             <div class="hidden sm:block text-left leading-none">
               <div id="authUserName" class="text-[11px] font-extrabold text-white">Studio Founder</div>
-              <div id="authUserOrg" class="text-[9px] font-bold text-indigo-300 mt-0.5">Estonia OÜ • Pro</div>
+              <div id="authUserOrg" class="text-[9px] font-bold text-indigo-300 mt-0.5">McTouch Media • Pro</div>
             </div>
             <span class="text-slate-400 text-[10px]">▾</span>
           </button>
@@ -190,7 +187,7 @@
           <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-64 studio-card rounded-2xl p-3 border border-[#2d354d] shadow-2xl z-50 flex-col gap-2">
             <div class="px-2 py-1.5 border-b border-[#232838]">
               <div id="menuUserFullName" class="text-xs font-black text-white">Studio Founder</div>
-              <div id="menuUserEmail" class="text-[11px] text-slate-400 truncate">founder@mctouchintelligence.eu</div>
+              <div id="menuUserEmail" class="text-[11px] text-slate-400 truncate">founder@mctouchmedia.com</div>
               <div class="mt-1.5 flex items-center gap-1.5">
                 <span class="text-[9px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">SSO Verified</span>
                 <span id="menuUserPlan" class="text-[9px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded uppercase">Enterprise</span>
@@ -218,7 +215,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Strip -->
     <div class="md:hidden border-t border-[#232838] bg-[#0b0e14] px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-extrabold">
       <button id="mNav-studio" onclick="switchWorkspace('studio')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white shrink-0">🎬 Studio</button>
       <button id="mNav-creator" onclick="switchWorkspace('creator')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 shrink-0">✨ AI Creator</button>
@@ -230,11 +226,10 @@
     </div>
   </header>
 
-  <!-- Floating Toast Notifications -->
   <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[92%] max-w-md"></div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1 (DEFAULT FLAGSHIP): CINEFLOW ENTERPRISE STUDIO -->
+  <!-- VIEW 1: CINEFLOW ENTERPRISE STUDIO -->
   <!-- ===================================================================== -->
   <main id="view-studio" class="flex-1 max-w-[1440px] w-full mx-auto p-3 sm:p-6 flex flex-col gap-5">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -242,7 +237,7 @@
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <span class="text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">🇪🇺 Frankfurt EU Data Residency</span>
           <span id="rhelNvidiaBadge" class="text-[11px] font-extrabold bg-red-500/15 text-red-200 border border-red-500/35 px-2.5 py-0.5 rounded-full">🎩 RHEL 9.8 + NVIDIA NIM (Nemotron 3.5)</span>
-          <button onclick="switchWorkspace('creator')" class="text-[11px] font-extrabold bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full cursor-pointer transition">✨ Try YouTube-to-Video AI Creator →</button>
+          <button onclick="switchWorkspace('creator')" class="text-[11px] font-extrabold bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full cursor-pointer transition">✨ Paste YouTube Link → Auto-Create Video →</button>
           <button onclick="switchWorkspace('security')" class="text-[11px] font-extrabold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 px-2.5 py-0.5 rounded-full cursor-pointer transition">🛡️ Media Shield: SHA-256 + YARA/Sigma</button>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -269,10 +264,9 @@
       </div>
     </div>
 
-    <!-- Collapsible Backend Diagnostics Drawer -->
     <div id="apiConfigDrawer" class="hidden studio-card rounded-2xl p-4 border border-indigo-500/40 flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs font-black text-indigo-300 uppercase tracking-wider">⚡ Live Enterprise Stack (Next.js Web + RHEL 9.8 / NVIDIA L40S GPU Worker)</div>
+        <div class="text-xs font-black text-indigo-300 uppercase tracking-wider">⚡ Live Enterprise Stack (Next.js Web + RHEL 9.8 / NVIDIA GPU Worker)</div>
         <div class="flex items-center gap-2">
           <button onclick="verifyEnterpriseWorkerTelemetry()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold cursor-pointer transition">
             🎩 Verify RHEL 9 & NVIDIA NIM
@@ -298,11 +292,10 @@
         </div>
       </div>
       <div id="apiDiagnosticNote" class="text-[11px] text-slate-400">
-        Uploads send <code class="text-indigo-300">POST /api/upload</code> (EU R2 storage) and dispatch <code class="text-indigo-300">POST /api/jobs</code> to your Red Hat Enterprise Linux 9.8 / NVIDIA Brev GPU worker.
+        Uploads send <code class="text-indigo-300">POST /api/upload</code> (EU R2 storage) and dispatch <code class="text-indigo-300">POST /api/jobs</code> to your Red Hat Enterprise Linux 9.8 / NVIDIA GPU worker.
       </div>
     </div>
 
-    <!-- Real Drag-and-Drop Video Upload Box -->
     <div id="dropZone"
          ondragover="handleDragOver(event)"
          ondragleave="handleDragLeave(event)"
@@ -348,7 +341,7 @@
         </div>
         <div>
           <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Brand Kit Watermark</label>
-          <input id="studioBrandHandleInput" type="text" value="CINEFLOW 9:16" oninput="updateBrandBadgePreview()" placeholder="@yourstudio.eu" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-lg px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
+          <input id="studioBrandHandleInput" type="text" value="CINEFLOW 9:16" oninput="updateBrandBadgePreview()" placeholder="@mctouchmedia" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-lg px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
         </div>
         <div>
           <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Custom Hook Prompt (Optional)</label>
@@ -367,7 +360,6 @@
       </div>
     </div>
 
-    <!-- Active Project Workspace -->
     <div class="studio-card rounded-2xl p-4 sm:p-6 flex flex-col gap-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#232838] pb-4">
         <div class="flex items-center gap-3">
@@ -461,21 +453,21 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1B (NEW FLAGSHIP): YOUTUBE-TO-VIDEO AI CREATOR SUITE -->
+  <!-- VIEW 1B: YOUTUBE-TO-VIDEO AI CREATOR SUITE -->
   <!-- ===================================================================== -->
   <section id="view-creator" class="hidden flex-1 max-w-[1440px] w-full mx-auto p-3 sm:p-6 flex-col gap-5">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
-          <span class="text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full uppercase">YouTube-to-Video Automation</span>
-          <span class="text-[10px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full uppercase">NVIDIA NIM Script & Prompt Studio</span>
+          <span class="text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full uppercase">Real YouTube Transcript + oEmbed Extractor</span>
+          <span class="text-[10px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full uppercase">NVIDIA NIM Script & Storyboard Studio</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-black text-white">CineFlow AI Video Creator</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Paste any viral YouTube link — CineFlow scores fresh titles, writes an original hook & full script, generates AI voiceover, builds Character/Style Bibles, SEO tags, and auto-thumbnails.</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Paste any YouTube link — CineFlow extracts the real video title & captions, scores remixed titles, writes an original hook & script strictly about your chosen topic, and renders an animated multi-scene video sample.</p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="loadViralPovExample()" class="px-4 py-2.5 rounded-xl bg-[#181d2c] hover:bg-[#22293e] border border-[#2c344d] text-emerald-300 text-xs font-extrabold cursor-pointer transition">
-          ⚡ Load Viral POV Example
+          ⚡ Load Sample YouTube Video
         </button>
         <button onclick="switchWorkspace('studio')" class="px-4 py-2.5 rounded-xl bg-[#181d2c] hover:bg-[#22293e] border border-[#2c344d] text-white text-xs font-bold cursor-pointer transition">
           ← Back to 9:16 Studio
@@ -499,72 +491,84 @@
         </div>
       </div>
 
-      <!-- Visual Style Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <button id="lookCard-stickman" onclick="selectCreatorLook('stickman')" class="text-left p-3.5 rounded-xl bg-[#0b0e15] border border-[#232838] hover:border-emerald-500/60 transition cursor-pointer">
           <div class="text-2xl mb-1.5">✏️</div>
           <div class="font-black text-xs text-white">Stickman Explainer</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Psychology, workplace POV, self-improvement & viral explainers.</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Psychology, self-improvement & viral visual explainers.</div>
         </button>
         <button id="lookCard-cinematic" onclick="selectCreatorLook('cinematic')" class="text-left p-3.5 rounded-xl bg-emerald-500/10 border-2 border-emerald-500 transition cursor-pointer">
           <div class="text-2xl mb-1.5">🎬</div>
           <div class="font-black text-xs text-white">Cinematic Storytelling</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">Mystery, history, workplace drama, fiction & documentaries.</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">Mystery, history, dramatic storytelling & documentaries.</div>
         </button>
         <button id="lookCard-truecrime" onclick="selectCreatorLook('truecrime')" class="text-left p-3.5 rounded-xl bg-[#0b0e15] border border-[#232838] hover:border-emerald-500/60 transition cursor-pointer">
           <div class="text-2xl mb-1.5">🕵️</div>
           <div class="font-black text-xs text-white">True Crime / Doc</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Noir documentary visuals, evidence boards & archival mood.</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Noir documentary visuals, evidence boards & cold-case mood.</div>
         </button>
         <button id="lookCard-custom" onclick="selectCreatorLook('custom')" class="text-left p-3.5 rounded-xl bg-[#0b0e15] border border-[#232838] hover:border-emerald-500/60 transition cursor-pointer">
           <div class="text-2xl mb-1.5">🎨</div>
           <div class="font-black text-xs text-white">Custom Style</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Define your own look from uploaded style reference screenshots.</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Match your uploaded reference images & brand look.</div>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Project Name</label>
-          <input id="creatorProjectName" type="text" value="hr_resignation_pov" placeholder="e.g. Why we procrastinate" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
+          <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Project Slug</label>
+          <input id="creatorProjectName" type="text" value="cineflow_ai_video" placeholder="e.g. the_superpower_story" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-500" />
         </div>
         <div>
           <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Niche</label>
           <select id="creatorNiche" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-500">
-            <option value="Psychology & Workplace POV">Psychology & Workplace POV</option>
-            <option value="Wealth & Finance Explainers">Wealth & Finance Explainers</option>
+            <option value="Psychology & Human Behavior">Psychology & Human Behavior</option>
             <option value="True Crime & Mystery">True Crime & Mystery</option>
+            <option value="Wealth & Finance Explainers">Wealth & Finance Explainers</option>
             <option value="History & Documentary">History & Documentary</option>
             <option value="Film & Tech Storytelling">Film & Tech Storytelling</option>
           </select>
         </div>
         <div>
-          <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Video Title (Selected Below)</label>
-          <input id="creatorSelectedTitle" type="text" placeholder="Auto-filled from scored title picker" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-500" />
+          <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Selected Video Title (Editable)</label>
+          <input id="creatorSelectedTitle" type="text" oninput="renderCreatorThumbnail()" placeholder="Paste a YouTube link or type any video topic here..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-500" />
         </div>
       </div>
 
-      <!-- YOUTUBE LINK CLONER & SCORED TITLES -->
+      <!-- YOUTUBE LINK EXTRACTOR & SCORED TITLES -->
       <div class="bg-[#0b0e15] border border-emerald-500/30 rounded-2xl p-4 flex flex-col gap-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-black text-emerald-300 uppercase tracking-wider">🔗 Model a Viral YouTube Video</div>
-            <div class="text-[11px] text-slate-400">Paste any YouTube link. CineFlow analyzes its structure (never copies sentences) and scores fresh high-CTR titles.</div>
+            <div class="text-xs font-black text-emerald-300 uppercase tracking-wider">🔗 Model Any YouTube Video (Real Title & Caption Extraction)</div>
+            <div class="text-[11px] text-slate-400">Paste a YouTube URL. CineFlow extracts its real title, channel & captions, then generates topic-matched viral remixes.</div>
           </div>
-          <span id="creatorTranscriptBadge" class="hidden text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full">✓ Structure Analyzed</span>
+          <span id="creatorTranscriptBadge" class="hidden text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full">✓ YouTube Video Extracted</span>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="creatorYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 bg-[#141824] border border-[#2c344d] rounded-xl px-3.5 py-2.5 text-xs font-mono-num text-white focus:outline-none focus:border-emerald-500" />
           <button id="creatorGetVideoBtn" onclick="analyzeYoutubeReference()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg cursor-pointer transition shrink-0">
-            ▶ Get Video & Score Titles
+            ▶ Extract Video & Score Titles
           </button>
+        </div>
+
+        <!-- Extracted Real Source Video Card -->
+        <div id="creatorExtractedSourceCard" class="hidden bg-[#141824] border border-indigo-500/40 rounded-xl p-3 flex-col sm:flex-row items-start sm:items-center gap-3">
+          <img id="creatorSourceThumb" src="" alt="YouTube Thumbnail" class="w-28 h-16 rounded-lg object-cover border border-white/10 shrink-0 hidden" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[9px] font-black bg-red-600 text-white px-1.5 py-0.5 rounded uppercase">SOURCE VIDEO</span>
+              <span id="creatorSourceAuthor" class="text-[11px] font-bold text-indigo-300 truncate">YouTube Channel</span>
+            </div>
+            <div id="creatorSourceTitleText" class="text-xs font-black text-white mt-1 truncate">Extracted Video Title</div>
+            <div id="creatorSourceTranscriptPreview" class="text-[11px] text-slate-400 mt-0.5 line-clamp-2"></div>
+          </div>
         </div>
 
         <!-- Scored Title Suggestions -->
         <div id="creatorTitlesWrap" class="hidden flex-col gap-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold text-slate-400 uppercase">Pick a Viral Title (AI CTR Score)</span>
+            <span class="text-[11px] font-extrabold text-slate-400 uppercase">Pick a Topic-Matched Title (AI CTR Score)</span>
             <button onclick="analyzeYoutubeReference(true)" class="text-[11px] font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer">🔄 More ideas</button>
           </div>
           <div id="creatorTitlesList" class="flex flex-col gap-1.5"></div>
@@ -575,8 +579,8 @@
           <div>
             <label class="text-[10px] font-extrabold text-slate-400 uppercase block mb-1">Story Type</label>
             <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
-              <button id="storyTypeReal" onclick="setCreatorStoryType('real')" class="py-2 rounded-lg bg-[#141824] border border-[#2c344d] text-slate-300 cursor-pointer">Real People</button>
-              <button id="storyTypeFiction" onclick="setCreatorStoryType('fiction')" class="py-2 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 cursor-pointer">Fiction</button>
+              <button id="storyTypeReal" onclick="setCreatorStoryType('real')" class="py-2 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 cursor-pointer">Real / Doc</button>
+              <button id="storyTypeFiction" onclick="setCreatorStoryType('fiction')" class="py-2 rounded-lg bg-[#141824] border border-[#2c344d] text-slate-300 cursor-pointer">Story / Fiction</button>
             </div>
           </div>
           <div>
@@ -584,15 +588,14 @@
             <select id="creatorLengthSelect" onchange="updateCreatorCreditEstimate()" class="w-full bg-[#141824] border border-[#2c344d] rounded-lg px-2.5 py-2 text-xs font-bold text-white">
               <option value="3">3 minutes (~585 words)</option>
               <option value="5">5 minutes (~975 words)</option>
-              <option value="10">10 minutes (~1,950 words)</option>
-              <option value="15" selected>15 minutes (~2,925 words)</option>
+              <option value="10" selected>10 minutes (~1,950 words)</option>
+              <option value="15">15 minutes (~2,925 words)</option>
               <option value="20">20 minutes (~3,900 words)</option>
-              <option value="30">30 minutes (~5,850 words)</option>
             </select>
           </div>
           <div class="flex items-end">
             <button id="creatorHookBtn" onclick="generateCreatorHookAndOutline()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs shadow-lg cursor-pointer transition">
-              ✍️ Write My Outline & Hook
+              ✍️ Write Topic Outline & Hook
             </button>
           </div>
         </div>
@@ -606,7 +609,7 @@
           <span class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 font-black text-xs flex items-center justify-center">2</span>
           <div>
             <h3 class="font-black text-sm text-white">Hook Approval & Full Narration Script</h3>
-            <p class="text-[11px] text-slate-400">One sentence becomes one visual scene. Approve the opening hook before generating the full script.</p>
+            <p class="text-[11px] text-slate-400">One sentence becomes one visual scene. Generated strictly from your Selected Video Title & Source Video.</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -615,7 +618,6 @@
         </div>
       </div>
 
-      <!-- Opening Hook Preview Box -->
       <div id="creatorHookBox" class="hidden bg-[#0b0e15] border border-emerald-500/40 rounded-xl p-4 flex-col gap-3">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-black text-emerald-300 uppercase">Your Hook (First Lines of the Video)</span>
@@ -633,26 +635,23 @@
         </div>
       </div>
 
-      <!-- Full Narration Script Textarea -->
       <textarea id="creatorFullScriptTextarea" rows="6" oninput="updateSceneCountDisplay()" placeholder="Your full AI-written narration script will appear here (or paste your own narration script directly)..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
     </div>
 
     <!-- STEP 3 & STEP 4 SPLIT: AI VOICEOVER + VISUAL REFERENCES -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- STEP 3: AI VOICEOVER & VOICE CLONING -->
       <div class="lg:col-span-7 studio-card rounded-2xl p-5 flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-[#232838] pb-3">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-lg bg-violet-500/20 border border-violet-500/40 text-violet-300 font-black text-xs flex items-center justify-center">3</span>
             <div>
               <h3 class="font-black text-sm text-white">AI Voiceover & Voice Cloning</h3>
-              <p class="text-[11px] text-slate-400">Sets the timing of every scene. Choose an AI narrator, clone your own voice, or upload audio.</p>
+              <p class="text-[11px] text-slate-400">Sets the timing of every scene. Choose an AI narrator or clone your own voice.</p>
             </div>
           </div>
           <span id="creatorVoiceStatusBadge" class="hidden text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 px-2.5 py-1 rounded-full">✓ Voiceover Ready</span>
         </div>
 
-        <!-- Tier Selector -->
         <div class="grid grid-cols-3 gap-2 text-left">
           <button id="vTier-standard" onclick="selectVoiceTier('standard')" class="p-2.5 rounded-xl bg-[#0b0e15] border border-[#232838] cursor-pointer">
             <div class="font-black text-xs text-white">Standard</div>
@@ -668,7 +667,6 @@
           </button>
         </div>
 
-        <!-- Voice Clone Box (Shown when 'My Voice' selected) -->
         <div id="voiceCloneBox" class="hidden bg-[#0b0e15] border border-violet-500/40 rounded-xl p-3.5 flex-col gap-2.5">
           <div class="text-xs font-bold text-violet-300">Upload a clean 30–60s recording (MP3/WAV) to clone your narrator voice:</div>
           <div class="flex flex-wrap items-center gap-2">
@@ -681,15 +679,13 @@
           </label>
         </div>
 
-        <!-- Voice Library Grid -->
         <div id="creatorVoiceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
-        <!-- Speed Slider + Generate CTA -->
         <div class="bg-[#0b0e15] border border-[#232838] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex-1">
             <div class="flex justify-between text-[11px] font-bold text-slate-300 mb-1">
               <span>Narration Speed</span>
-              <span id="creatorSpeedVal" class="font-mono-num text-emerald-400">1.0x</span>
+              <span id="creatorSpeedVal" class="font-mono-num text-emerald-400">1.00x</span>
             </div>
             <input id="creatorSpeedSlider" type="range" min="0.8" max="1.4" step="0.05" value="1.0" oninput="document.getElementById('creatorSpeedVal').textContent=parseFloat(this.value).toFixed(2)+'x'" class="w-full accent-emerald-500" />
           </div>
@@ -699,13 +695,12 @@
         </div>
       </div>
 
-      <!-- STEP 4: CHARACTER, LOCATION & STYLE REFERENCES -->
       <div class="lg:col-span-5 studio-card rounded-2xl p-5 flex flex-col gap-3.5">
         <div class="flex items-center gap-2.5 border-b border-[#232838] pb-3">
           <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black text-xs flex items-center justify-center">4</span>
           <div>
             <h3 class="font-black text-sm text-white">Reference Images (Optional)</h3>
-            <p class="text-[11px] text-slate-400">Upload screenshots to lock character consistency & visual style across every scene.</p>
+            <p class="text-[11px] text-slate-400">Upload custom character or scene images (or leave empty to auto-generate AI visual illustrations per scene).</p>
           </div>
         </div>
 
@@ -716,7 +711,7 @@
               <input id="refInput-character" type="file" accept="image/*" multiple class="hidden" onchange="handleRefImageUpload(event, 'character')" />
               <button onclick="document.getElementById('refInput-character').click()" class="px-2.5 py-1 rounded-lg bg-[#181d2c] hover:bg-indigo-600/30 border border-[#2e3854] text-[11px] font-bold text-indigo-300 cursor-pointer">+ Add Images</button>
             </div>
-            <div id="refGrid-character" class="flex flex-wrap gap-2 text-[11px] text-slate-500">No character refs yet. Auto-generated in Character Bible.</div>
+            <div id="refGrid-character" class="flex flex-wrap gap-2 text-[11px] text-slate-500">Auto-generated AI storyboard characters active.</div>
           </div>
 
           <div class="bg-[#0b0e15] border border-[#232838] rounded-xl p-3">
@@ -725,7 +720,7 @@
               <input id="refInput-location" type="file" accept="image/*" multiple class="hidden" onchange="handleRefImageUpload(event, 'location')" />
               <button onclick="document.getElementById('refInput-location').click()" class="px-2.5 py-1 rounded-lg bg-[#181d2c] hover:bg-indigo-600/30 border border-[#2e3854] text-[11px] font-bold text-indigo-300 cursor-pointer">+ Add Images</button>
             </div>
-            <div id="refGrid-location" class="flex flex-wrap gap-2 text-[11px] text-slate-500">No location refs yet.</div>
+            <div id="refGrid-location" class="flex flex-wrap gap-2 text-[11px] text-slate-500">Dynamic scene environments auto-rendered.</div>
           </div>
 
           <div class="bg-[#0b0e15] border border-[#232838] rounded-xl p-3">
@@ -734,7 +729,7 @@
               <input id="refInput-style" type="file" accept="image/*" multiple class="hidden" onchange="handleRefImageUpload(event, 'style')" />
               <button onclick="document.getElementById('refInput-style').click()" class="px-2.5 py-1 rounded-lg bg-[#181d2c] hover:bg-emerald-600/30 border border-[#2e3854] text-[11px] font-bold text-emerald-300 cursor-pointer">+ Add Style Screenshots</button>
             </div>
-            <div id="refGrid-style" class="flex flex-wrap gap-2 text-[11px] text-slate-500">Upload 1–2 screenshots of the art look you want to match.</div>
+            <div id="refGrid-style" class="flex flex-wrap gap-2 text-[11px] text-slate-500">Optional style guide screenshots.</div>
           </div>
         </div>
       </div>
@@ -747,7 +742,7 @@
           <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-xs flex items-center justify-center">5</span>
           <div>
             <h3 class="font-black text-sm text-white">Captions, YouTube SEO Pack & Auto-Thumbnail</h3>
-            <p class="text-[11px] text-slate-400">Ready-to-paste description with CTA, 9 hashtags, 15 SEO tags, and high-CTR thumbnail matching your style.</p>
+            <p class="text-[11px] text-slate-400">Tailored description, hashtags, 15 SEO tags, and high-CTR thumbnail built from your exact title.</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -762,25 +757,23 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- SEO Description & Tags -->
         <div class="lg:col-span-7 flex flex-col gap-3">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="text-[10px] font-extrabold text-slate-400 uppercase">YouTube Description, CTA & 9 Hashtags</label>
+              <label class="text-[10px] font-extrabold text-slate-400 uppercase">YouTube Description, CTA & Hashtags</label>
               <button onclick="copyElementValue('creatorSeoDesc')" class="text-[10px] font-bold text-indigo-300 hover:text-white cursor-pointer">📋 Copy Description</button>
             </div>
-            <textarea id="creatorSeoDesc" rows="5" placeholder="Click 'Create SEO Pack & Thumbnail' to auto-generate your YouTube description, CTA, disclaimer & hashtags..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+            <textarea id="creatorSeoDesc" rows="5" placeholder="Click 'Create SEO Pack & Thumbnail' to auto-generate a description matching your selected title..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-[10px] font-extrabold text-slate-400 uppercase">15 YouTube SEO Tags</label>
               <button onclick="copyElementValue('creatorSeoTags')" class="text-[10px] font-bold text-indigo-300 hover:text-white cursor-pointer">📋 Copy Tags</button>
             </div>
-            <input id="creatorSeoTags" type="text" placeholder="workplace stories, career advice, toxic workplace, viral pov..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-indigo-500" />
+            <input id="creatorSeoTags" type="text" placeholder="Topic-matched YouTube SEO tags..." class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3 py-2 text-xs font-mono-num text-emerald-300 focus:outline-none focus:border-indigo-500" />
           </div>
         </div>
 
-        <!-- Auto-Thumbnail Canvas Generator -->
         <div class="lg:col-span-5 flex flex-col gap-2">
           <div class="flex items-center justify-between">
             <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
@@ -795,11 +788,10 @@
         </div>
       </div>
 
-      <!-- FINAL LAUNCH BAR -->
       <div class="bg-gradient-to-r from-[#0e1e1a] to-[#13192b] border border-emerald-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <div class="text-sm font-black text-white">Ready to Produce Full Video + Character Bible + Scene Prompts?</div>
-          <div id="creatorCreditEstimate" class="text-xs text-emerald-300 mt-0.5">Estimated usage: 5 AI minutes • Powered by RHEL 9.8 + NVIDIA NIM (Nemotron 3.5)</div>
+          <div class="text-sm font-black text-white">Ready to Produce Full Video + Character Bible + Animated Scene Storyboard?</div>
+          <div id="creatorCreditEstimate" class="text-xs text-emerald-300 mt-0.5">Estimated usage: 3 AI minutes • Powered by RHEL 9.8 + NVIDIA NIM (Nemotron 3.5)</div>
         </div>
         <button id="creatorLaunchBtn" onclick="launchFullCreatorProduction()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-black text-xs shadow-xl cursor-pointer transition shrink-0">
           🚀 Create & Make My Video
@@ -807,7 +799,7 @@
       </div>
     </div>
 
-    <!-- STEP 6: LIVE PRODUCTION TRACKER, CHARACTER BIBLE & PROMPT STUDIO -->
+    <!-- STEP 6: LIVE PRODUCTION TRACKER, CHARACTER BIBLE & ANIMATED VIDEO PLAYER -->
     <div id="creatorProductionPanel" class="hidden studio-card rounded-2xl p-5 border border-emerald-500/50 flex-col gap-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#232838] pb-3">
         <div>
@@ -817,7 +809,6 @@
         <span id="creatorProdStatus" class="font-mono-num text-xs font-black text-emerald-400">Initializing...</span>
       </div>
 
-      <!-- 4-Stage Stepper -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold">
         <div id="prodStep-1" class="p-3 rounded-xl bg-[#0b0e15] border border-[#232838] text-slate-400">1. Script & Voice</div>
         <div id="prodStep-2" class="p-3 rounded-xl bg-[#0b0e15] border border-[#232838] text-slate-400">2. Character Bible</div>
@@ -825,17 +816,17 @@
         <div id="prodStep-4" class="p-3 rounded-xl bg-[#0b0e15] border border-[#232838] text-slate-400">4. Render & SEO Pack</div>
       </div>
 
-      <!-- LIVE RENDERED VIDEO SAMPLE PLAYER -->
+      <!-- LIVE RENDERED MULTI-SCENE VIDEO PLAYER -->
       <div id="creatorVideoPreviewBox" class="hidden bg-[#0b0e15] border border-emerald-500/40 rounded-2xl p-4 flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-black text-white uppercase tracking-wider">🎬 Rendered Video Sample Preview</span>
+            <span class="text-xs font-black text-white uppercase tracking-wider">🎬 Rendered Multi-Scene Video Preview</span>
             <span id="creatorPlayerSceneBadge" class="text-[10px] font-mono-num font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/35 px-2 py-0.5 rounded-full">Scene 1 / 1</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="creatorPlayPauseBtn" onclick="toggleCreatorVideoPlayback()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer transition">⏸ Pause</button>
-            <button onclick="restartCreatorVideoPlayback()" class="px-3 py-1.5 rounded-lg bg-[#181d2c] hover:bg-[#232b42] border border-[#2f3954] text-slate-200 text-xs font-bold cursor-pointer transition">↺ Replay</button>
+            <button onclick="restartCreatorVideoPlayback()" class="px-3.5 py-1.5 rounded-lg bg-[#181d2c] hover:bg-[#232b42] border border-[#2f3954] text-slate-200 text-xs font-bold cursor-pointer transition">↺ Replay</button>
             <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-300 bg-[#141824] border border-[#262e45] px-2.5 py-1.5 rounded-lg cursor-pointer">
               <input id="creatorNarrateToggle" type="checkbox" checked class="accent-emerald-500" />
               <span>🎙️ Voice</span>
@@ -857,10 +848,9 @@
         </div>
       </div>
 
-      <!-- Character Bible + Scene Prompts Output -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-5 bg-[#0b0e15] border border-[#232838] rounded-xl p-4 flex flex-col gap-2.5">
-          <div class="text-xs font-black text-emerald-300 uppercase">📖 Character & Style Bible</div>
+          <div class="text-xs font-black text-emerald-300 uppercase">📖 Character & Subject Bible</div>
           <div id="creatorCharBibleList" class="flex flex-col gap-2 text-xs"></div>
         </div>
         <div class="lg:col-span-7 bg-[#0b0e15] border border-[#232838] rounded-xl p-4 flex flex-col gap-2.5">
@@ -1021,7 +1011,7 @@
           <ul class="mt-4 space-y-2 text-xs text-slate-300">
             <li>✔ +60 Instant AI Render Minutes</li>
             <li>✔ Minutes Never Expire</li>
-            <li>✔ Priority NVIDIA L40S GPU Queue Access</li>
+            <li>✔ Priority NVIDIA GPU Queue Access</li>
             <li>✔ Ideal for Festival & YouTube Pilots</li>
           </ul>
         </div>
@@ -1315,18 +1305,18 @@
         </div>
         <div>
           <label class="text-[11px] font-bold text-slate-400 block mb-1">Studio / Organization Name</label>
-          <input id="authOrgInput" type="text" placeholder="e.g. McTouch Intelligence OÜ" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
+          <input id="authOrgInput" type="text" placeholder="e.g. McTouch Media" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
         </div>
       </div>
 
       <div class="flex flex-col gap-3">
         <div>
           <label class="text-[11px] font-bold text-slate-400 block mb-1">Work Email</label>
-          <input id="authEmailInput" type="email" value="founder@mctouchintelligence.eu" placeholder="name@studio.eu" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
+          <input id="authEmailInput" type="email" value="founder@mctouchmedia.com" placeholder="name@mctouchmedia.com" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
         </div>
         <div>
           <label class="text-[11px] font-bold text-slate-400 block mb-1">Password</label>
-          <input id="authPasswordInput" type="password" value="CineFlowEU2026!" placeholder="••••••••••••" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
+          <input id="authPasswordInput" type="password" value="CineFlow2026!" placeholder="••••••••••••" class="w-full bg-[#0b0e15] border border-[#282f44] rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
         </div>
       </div>
 
@@ -1336,10 +1326,10 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <button onclick="loginWithPreset('estonia')" class="py-2.5 px-3 rounded-xl bg-[#191f30] hover:bg-[#222a40] border border-[#2e3854] text-white text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-          <span>🇪🇪</span><span>Estonia OÜ Founder</span>
+          <span>🎬</span><span>McTouch Media Founder</span>
         </button>
         <button onclick="loginWithPreset('telia')" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
-          <span>📡</span><span>Telia / Tehnopol Demo</span>
+          <span>📡</span><span>Enterprise Partner Demo</span>
         </button>
       </div>
     </div>
@@ -1490,19 +1480,19 @@
       const rawName = document.getElementById('authFullNameInput').value.trim();
       const rawOrg = document.getElementById('authOrgInput').value.trim();
       const inferredName = rawName || email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-      const inferredOrg = rawOrg || 'McTouch Intelligence OÜ';
+      const inferredOrg = rawOrg || 'McTouch Media';
       if (currentAuthMode === 'signup') { aiMinutes += 60; updateAllBalances(); }
       closeModals();
-      applyUserSession({ userId: email.toLowerCase(), name: inferredName, email: email.toLowerCase(), org: inferredOrg, plan: currentAuthMode === 'signup' ? 'Pro Trial' : 'Enterprise', brandHandle: '@cineflow.eu' }, true);
+      applyUserSession({ userId: email.toLowerCase(), name: inferredName, email: email.toLowerCase(), org: inferredOrg, plan: currentAuthMode === 'signup' ? 'Pro Trial' : 'Enterprise', brandHandle: '@mctouchmedia' }, true);
     }
 
     function loginWithPreset(type) {
       closeModals();
       if (type === 'telia') {
         aiMinutes = Math.max(aiMinutes, 600); updateAllBalances();
-        applyUserSession({ userId: 'telia-tehnopol-pilot', name: 'Telia × Tehnopol Pilot', email: 'pilot@telia.ee', org: 'Telia Estonia Sandbox', plan: 'Telco SLA', brandHandle: 'TELIA × CINEFLOW' }, true);
+        applyUserSession({ userId: 'enterprise-partner-pilot', name: 'Enterprise Partner Demo', email: 'partner@mctouchmedia.com', org: 'McTouch Media Sandbox', plan: 'Enterprise SLA', brandHandle: 'CINEFLOW PRO' }, true);
       } else {
-        applyUserSession({ userId: 'founder-mctouch-eu', name: 'Barnabas Idogo', email: 'founder@mctouchintelligence.eu', org: 'McTouch Intelligence OÜ', plan: 'Enterprise', brandHandle: '@cineflow.eu' }, true);
+        applyUserSession({ userId: 'founder-mctouch-media', name: 'Barnabas Idogo', email: 'founder@mctouchmedia.com', org: 'McTouch Media', plan: 'Enterprise', brandHandle: '@mctouchmedia' }, true);
       }
     }
 
@@ -1644,15 +1634,21 @@
     }
 
     // =========================================================================
-    // 2B. YOUTUBE-TO-VIDEO AI CREATOR SUITE ENGINE
+    // 2B. YOUTUBE-TO-VIDEO AI CREATOR SUITE (TOPIC-LOCKED, ZERO HARDCODED DRIFT)
     // =========================================================================
     let creatorLook = 'cinematic';
     let creatorAspect = '16:9';
-    let creatorStoryType = 'fiction';
+    let creatorStoryType = 'real';
     let creatorVoiceTier = 'premium';
     let creatorSelectedVoice = 'Liam';
     let creatorRefImages = { character: [], location: [], style: [] };
     let creatorGeneratedPrompts = [];
+    let creatorExtractedSource = {
+      source_title: '',
+      author: '',
+      thumbnail_url: '',
+      transcript_excerpt: ''
+    };
 
     const CREATOR_VOICES = [
       { name: 'Liam', tag: 'Energetic, Social Media Creator', gender: 'Male • US' },
@@ -1662,6 +1658,13 @@
       { name: 'Sarah', tag: 'Mature, Reassuring, Confident', gender: 'Female • US' },
       { name: 'Callum', tag: 'Husky Documentary Narrator', gender: 'Male • UK' }
     ];
+
+    function getActiveCreatorTopic() {
+      const sel = document.getElementById('creatorSelectedTitle')?.value.trim();
+      if (sel) return sel;
+      if (creatorExtractedSource.source_title) return creatorExtractedSource.source_title;
+      return document.getElementById('creatorNiche')?.value || 'The Hidden Pattern Nobody Notices';
+    }
 
     function selectCreatorLook(look) {
       creatorLook = look;
@@ -1696,45 +1699,106 @@
     }
 
     function loadViralPovExample() {
-      document.getElementById('creatorProjectName').value = 'hr_resignation_pov';
-      document.getElementById('creatorYoutubeUrl').value = 'https://www.youtube.com/watch?v=hDRGkU1RRzg';
+      document.getElementById('creatorProjectName').value = 'the_superpower_breakdown';
+      document.getElementById('creatorYoutubeUrl').value = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
       selectCreatorLook('cinematic');
       analyzeYoutubeReference();
+    }
+
+    async function fetchYoutubeOembedDirect(url) {
+      try {
+        const oembed = `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`;
+        const res = await fetch(oembed);
+        if (res.ok) return await res.json();
+      } catch (e) {}
+      return null;
     }
 
     async function analyzeYoutubeReference(moreIdeas = false) {
       const url = document.getElementById('creatorYoutubeUrl').value.trim();
       const niche = document.getElementById('creatorNiche').value;
       const btn = document.getElementById('creatorGetVideoBtn');
-      btn.textContent = '⏳ Analyzing...';
+      btn.textContent = '⏳ Extracting YouTube Video...';
 
       let titles = null;
+      let sourceTitle = '';
+      let author = '';
+      let thumbUrl = '';
+      let transcriptExcerpt = '';
+
+      // 1. Call Worker (/creator/analyze-url) which extracts oEmbed + captions + NVIDIA NIM titles
       try {
         const res = await fetch(`${workerBaseUrl}/creator/analyze-url`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: url || 'https://youtube.com/watch?v=demo', niche, more_ideas: moreIdeas })
+          body: JSON.stringify({ url: url || '', niche, more_ideas: moreIdeas })
         });
         if (res.ok) {
           const data = await res.json();
+          sourceTitle = data.source_title || '';
+          author = data.author || '';
+          thumbUrl = data.thumbnail_url || '';
+          transcriptExcerpt = data.transcript_excerpt || '';
           if (Array.isArray(data.titles) && data.titles.length) titles = data.titles;
         }
       } catch (e) {}
 
+      // 2. Direct browser fallback to YouTube oEmbed if worker was unreachable
+      if (!sourceTitle && url) {
+        const direct = await fetchYoutubeOembedDirect(url);
+        if (direct) {
+          sourceTitle = direct.title || '';
+          author = direct.author_name || '';
+          thumbUrl = direct.thumbnail_url || '';
+        }
+      }
+
+      if (!sourceTitle) {
+        sourceTitle = document.getElementById('creatorSelectedTitle').value.trim() || `${niche} Breakdown`;
+      }
+
+      creatorExtractedSource = {
+        source_title: sourceTitle,
+        author: author || 'YouTube Source',
+        thumbnail_url: thumbUrl,
+        transcript_excerpt: transcriptExcerpt
+      };
+
+      // Update Project Slug automatically from the extracted YouTube title
+      const slug = sourceTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32);
+      if (slug) document.getElementById('creatorProjectName').value = slug;
+
+      // Show Extracted Source Video Card
+      const srcCard = document.getElementById('creatorExtractedSourceCard');
+      srcCard.classList.remove('hidden'); srcCard.classList.add('flex');
+      document.getElementById('creatorSourceAuthor').textContent = creatorExtractedSource.author;
+      document.getElementById('creatorSourceTitleText').textContent = sourceTitle;
+      document.getElementById('creatorSourceTranscriptPreview').textContent = transcriptExcerpt
+        ? `Transcript extracted: "${transcriptExcerpt.slice(0, 180)}..."`
+        : 'Metadata & title extracted directly from YouTube link.';
+
+      const thumbImg = document.getElementById('creatorSourceThumb');
+      if (thumbUrl) {
+        thumbImg.src = thumbUrl;
+        thumbImg.classList.remove('hidden');
+      } else {
+        thumbImg.classList.add('hidden');
+      }
+
       if (!titles) {
         titles = moreIdeas ? [
-          { label: 'REMIX', title: 'POV: Your Boss Took Credit for Your Project, So You Deleted the Master Key Before Leaving', score: 84 },
-          { label: 'REMIX', title: 'POV: HR Handed Your Promotion to the New Hire—You Quietly Signed With Their Biggest Rival', score: 81 },
-          { label: 'REMIX', title: 'POV: They Said You Were Replaceable, Until the Entire System Froze at 9:01 AM', score: 79 }
+          { label: 'REMIX', title: `The Untold Truth Behind "${sourceTitle}"`, score: 87 },
+          { label: 'REMIX', title: `What "${sourceTitle}" Reveals About Human Psychology`, score: 84 },
+          { label: 'REMIX', title: `Why Everyone Misunderstands "${sourceTitle}"`, score: 81 }
         ] : [
-          { label: 'ORIGINAL', title: 'POV: HR Promoted the New Guy in Front of You, So You Resign Right Before the Announcement', score: 76 },
-          { label: 'REMIX', title: 'POV: HR Promoted the Newcomer Under Your Nose, So You Resign Seconds Before the Announcement', score: 82 },
-          { label: 'REMIX', title: 'POV: HR Crowned the Fresh Hire Over You, So You Walk Out Just Before the Announcement', score: 79 },
-          { label: 'REMIX', title: 'POV: HR Gave the Corner Office to the New Guy, So You Resign Right Before the Announcement', score: 77 }
+          { label: 'ORIGINAL', title: sourceTitle, score: 79 },
+          { label: 'REMIX', title: `The Hidden Psychology Behind ${sourceTitle}`, score: 88 },
+          { label: 'REMIX', title: `Why ${sourceTitle} Changes Everything Once You See It`, score: 84 },
+          { label: 'REMIX', title: `The Real Story Behind ${sourceTitle} (Full Breakdown)`, score: 82 }
         ];
       }
 
-      btn.textContent = '▶ Get Video & Score Titles';
+      btn.textContent = '▶ Extract Video & Score Titles';
       document.getElementById('creatorTranscriptBadge').classList.remove('hidden');
       const wrap = document.getElementById('creatorTitlesWrap');
       wrap.classList.remove('hidden'); wrap.classList.add('flex');
@@ -1754,7 +1818,7 @@
       document.getElementById('creatorSelectedTitle').value = best.title;
       renderCreatorThumbnail();
       playCashoutSfx(false);
-      showToast('Analyzed viral structure & scored fresh titles!', 'win');
+      showToast(`Extracted "${sourceTitle}" & scored topic-matched titles!`, 'win');
     }
 
     function selectCreatorTitle(idx, title) {
@@ -1769,10 +1833,10 @@
     }
 
     async function generateCreatorHookAndOutline(regenerate = false) {
-      const title = document.getElementById('creatorSelectedTitle').value.trim() || 'POV: HR Promoted the Newcomer Under Your Nose, So You Resign Seconds Before the Announcement';
-      const lengthMins = parseInt(document.getElementById('creatorLengthSelect').value, 10) || 15;
+      const title = getActiveCreatorTopic();
+      const lengthMins = parseInt(document.getElementById('creatorLengthSelect').value, 10) || 10;
       const btn = document.getElementById('creatorHookBtn');
-      btn.textContent = '⏳ Writing Hook & Outline...';
+      btn.textContent = '⏳ Writing Topic Hook & Outline...';
 
       let hookText = '';
       let outline = [];
@@ -1780,7 +1844,14 @@
         const res = await fetch(`${workerBaseUrl}/creator/generate-hook`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title, niche: document.getElementById('creatorNiche').value, story_type: creatorStoryType, length_minutes: lengthMins })
+          body: JSON.stringify({
+            title,
+            source_title: creatorExtractedSource.source_title,
+            source_transcript: creatorExtractedSource.transcript_excerpt,
+            niche: document.getElementById('creatorNiche').value,
+            story_type: creatorStoryType,
+            length_minutes: lengthMins
+          })
         });
         if (res.ok) {
           const data = await res.json();
@@ -1789,25 +1860,26 @@
         }
       } catch (e) {}
 
+      // Topic-locked fallback (uses the ACTUAL title — never unrelated HR boilerplate!)
       if (!hookText) {
         hookText = regenerate
-          ? "The conference room smelled like stale espresso and rehearsed applause. On the projector screen sat the quarterly roadmap you spent fourteen months building—except the name in the corner wasn't yours. You didn't raise your voice. You simply reached into your jacket pocket, slid your laminated access badge onto the polished oak table, and watched HR's smile vanish before the first slide even loaded."
-          : "You know the sound your badge makes when it hits the hook by the front door. It's the same click it made the night you first got it, when everything felt like a beginning. Now it hangs there most evenings, still on its lanyard, reminding you of the building you keep driving back to. You tell yourself you'll take it off tomorrow. Tomorrow never comes—until the morning HR prints someone else's name on the door they promised you.";
+          ? `Look closely at "${title}" and you will notice something almost everyone overlooks. On the surface, it appears simple—even routine. Yet behind that surface lies a chain of events that completely changes how we understand what really happened.`
+          : `Most people hear about "${title}" and assume they already know the whole story. They don't. Beneath the surface details lies a hidden turning point that explains why this happened—and why almost nobody saw it coming until it was too late.`;
         outline = [
-          'Part 1: The Silent Betrayal Before the All-Hands',
-          'Part 2: Four Years of Unseen Midnight Fixes',
-          'Part 3: The New Hire Who Took Credit for the Architecture',
-          'Part 4: The Email Left Open on the Conference Screen',
-          'Part 5: Drafting the Two-Line Resignation Letter',
-          'Part 6: Walking Into the Boardroom at 9:58 AM',
-          'Part 7: The Exact Moment the Announcement Stalls',
-          'Part 8: Handing Over the Badge & Walking Out',
-          'Part 9: The 48-Hour Aftermath & Missed Calls',
-          'Part 10: The Final Realization & Viewer Question'
+          `Part 1: Opening Mystery — ${title}`,
+          'Part 2: The First Clue Everyone Overlooked',
+          'Part 3: Setting the Scene & Key Stakes',
+          'Part 4: The Turning Point That Shifted Everything',
+          'Part 5: Uncovering the Hidden Mechanism',
+          'Part 6: Why Conventional Wisdom Got It Wrong',
+          'Part 7: The Crucial Moment of Truth',
+          'Part 8: Real-World Impact & Aftermath',
+          'Part 9: What This Means for You Today',
+          'Part 10: Final Takeaway & Viewer Question'
         ];
       }
 
-      btn.textContent = '✍️ Write My Outline & Hook';
+      btn.textContent = '✍️ Write Topic Outline & Hook';
       const box = document.getElementById('creatorHookBox');
       box.classList.remove('hidden'); box.classList.add('flex');
       document.getElementById('creatorHookTextarea').value = hookText;
@@ -1815,21 +1887,28 @@
         <div class="bg-[#141824] border border-[#232838] rounded-lg px-2.5 py-1.5 text-slate-300">• ${item}</div>
       `).join('');
       playCashoutSfx(false);
-      showToast('Opening hook & 10-part outline ready for approval!', 'win');
+      showToast(`Hook & outline generated for "${title}"!`, 'win');
     }
 
     async function generateCreatorFullScript() {
-      const hook = document.getElementById('creatorHookTextarea').value.trim();
-      const title = document.getElementById('creatorSelectedTitle').value.trim() || 'Viral POV Story';
+      const title = getActiveCreatorTopic();
+      const hook = document.getElementById('creatorHookTextarea').value.trim() || `Let's examine the real story behind ${title}.`;
       const btn = document.getElementById('creatorFullScriptBtn');
-      btn.textContent = '⏳ Writing Full Scene-by-Scene Script...';
+      btn.textContent = '⏳ Writing Full Script...';
 
       let fullScript = '';
       try {
         const res = await fetch(`${workerBaseUrl}/creator/generate-script`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title, hook, niche: document.getElementById('creatorNiche').value, length_minutes: parseInt(document.getElementById('creatorLengthSelect').value, 10) || 15 })
+          body: JSON.stringify({
+            title,
+            hook,
+            source_title: creatorExtractedSource.source_title,
+            source_transcript: creatorExtractedSource.transcript_excerpt,
+            niche: document.getElementById('creatorNiche').value,
+            length_minutes: parseInt(document.getElementById('creatorLengthSelect').value, 10) || 10
+          })
         });
         if (res.ok) {
           const data = await res.json();
@@ -1837,15 +1916,19 @@
         }
       } catch (e) {}
 
+      // Topic-locked fallback strictly about the user's title & transcript
       if (!fullScript) {
-        fullScript = `${hook}\n\nYou answered the emails before breakfast and again after dinner. On Saturday mornings you were checking dashboards from the kitchen table while your coffee went cold. You told everyone it was temporary, just until the Q3 promotion cycle closed. You had been the reliable one—the person leadership called whenever a client deadline was on fire.\n\nThen came Tuesday morning. The new hire, who had been in the building for less than six weeks, walked past your desk holding a fresh set of executive keys. Nobody had sent you a calendar invite for the leadership transition. You opened the shared folder and saw your entire year of documentation renamed under his presentation deck.\n\nInstead of arguing in the hallway, you opened a blank document and typed two clean sentences. You printed it, signed it at the bottom, and waited until ninety seconds before the all-hands meeting began. When the director tapped the microphone to announce the new department lead, you stood up calmly, placed the folded letter beside your badge, and walked toward the glass doors.\n\nBy noon, your phone had fourteen missed calls from numbers that hadn't checked in on you for two years. By Friday, you had already accepted an offer where your work carried your own name. Sometimes the loudest statement you can ever make is leaving quietly before they expect it.`;
+        const snippet = creatorExtractedSource.transcript_excerpt
+          ? `Drawing directly from the core ideas in "${creatorExtractedSource.source_title}", the evidence points to a deeper pattern that rarely gets discussed.`
+          : `When you trace "${title}" back to its starting point, every detail begins to connect in an unexpected way.`;
+        fullScript = `${hook}\n\n${snippet} At first, every signal looked ordinary, and most observers moved on without asking the right questions.\n\nYet when you look closer at the timeline, a clear pattern emerges. Small decisions, quiet observations, and overlooked evidence built up step by step until one decisive moment brought the entire truth into the light.\n\nThat single realization changes how you view "${title}" from start to finish. Instead of guessing from the outside, you can see the exact cause and effect driving every moment of the story.`;
       }
 
       btn.textContent = '✅ Love it. Write the Full Script';
       document.getElementById('creatorFullScriptTextarea').value = fullScript;
       updateSceneCountDisplay();
       playCashoutSfx(false);
-      showToast('Full narration script written! One sentence = one visual scene.', 'win');
+      showToast('Full narration script written for your exact title!', 'win');
     }
 
     function updateSceneCountDisplay() {
@@ -1893,7 +1976,7 @@
     }
 
     function previewVoiceSample(voiceName) {
-      const sample = document.getElementById('creatorHookTextarea').value.trim() || `Hello, this is ${voiceName} narrating your CineFlow AI video.`;
+      const sample = document.getElementById('creatorHookTextarea').value.trim() || `Hello, this is ${voiceName} narrating ${getActiveCreatorTopic()}.`;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(sample.slice(0, 140));
@@ -1928,16 +2011,19 @@
     }
 
     function generateCreatorSeoAndThumbnail() {
-      const title = document.getElementById('creatorSelectedTitle').value.trim() || 'POV: HR Promoted the Newcomer Under Your Nose, So You Resign Seconds Before the Announcement';
+      const title = getActiveCreatorTopic();
       const niche = document.getElementById('creatorNiche').value;
-      const desc = `They told him his turn was coming. Two years of "next quarter" later, he found out the senior role had already been filled—and his work was sitting on a slide under someone else's name.\n\nThis is the story of the day a loyal employee stopped waiting, walked into the room with a dated notebook, and chose himself. No screaming, no grand speeches. Just facts, a clean letter, and a plan for what came next.\n\nSubscribe for more ${niche} stories, and tell us in the comments: what would you have done?\n\nDisclaimer: This is a dramatized story created for entertainment and inspiration.\n\n#WorkplaceStories #CareerAdvice #ToxicWorkplace #QuitYourJob #Promotion #OfficeDrama #CareerGrowth #StandUpForYourself #CineFlowAI`;
-      const tags = `promotion story, workplace betrayal, passed over for promotion, toxic workplace, quitting job, career advice, office politics, employee rights, corporate betrayal, getting passed over, senior role, quit job story, storytime, ${niche.toLowerCase()}, cineflow ai`;
+      const keywords = title.replace(/[^a-zA-Z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3).slice(0, 6);
+      const hashTags = keywords.map(k => `#${k.charAt(0).toUpperCase() + k.slice(1).toLowerCase()}`).join(' ');
+
+      const desc = `${title}\n\nIn this deep-dive ${niche} episode, we uncover the full story, key turning points, and hidden lessons behind ${title}.\n\nSubscribe for more weekly stories and breakdowns—and let us know in the comments what stood out most to you!\n\n${hashTags} #Storytelling #DeepDive #CineFlowAI`;
+      const tags = `${title.toLowerCase()}, ${keywords.join(', ').toLowerCase()}, ${niche.toLowerCase()}, documentary story, full breakdown, storytelling, cineflow ai`;
 
       document.getElementById('creatorSeoDesc').value = desc;
       document.getElementById('creatorSeoTags').value = tags;
       renderCreatorThumbnail();
       playCashoutSfx(false);
-      showToast('Generated YouTube SEO Description, 15 Tags & 16:9 Thumbnail!', 'win');
+      showToast(`SEO Pack & Thumbnail generated for "${title}"!`, 'win');
     }
 
     function renderCreatorThumbnail() {
@@ -1946,35 +2032,33 @@
       const g = c.getContext('2d');
       const w = c.width, h = c.height;
       const grad = g.createLinearGradient(0, 0, w, h);
-      if (creatorLook === 'truecrime') { grad.addColorStop(0, '#1e0b10'); grad.addColorStop(1, '#090b10'); }
+      if (creatorLook === 'truecrime') { grad.addColorStop(0, '#240b12'); grad.addColorStop(1, '#090b10'); }
       else if (creatorLook === 'stickman') { grad.addColorStop(0, '#0f2027'); grad.addColorStop(1, '#203a43'); }
       else { grad.addColorStop(0, '#1b1448'); grad.addColorStop(0.5, '#0f263b'); grad.addColorStop(1, '#0c111d'); }
       g.fillStyle = grad; g.fillRect(0, 0, w, h);
 
-      // Dramatic spotlight
       const rad = g.createRadialGradient(w * 0.72, h * 0.45, 20, w * 0.72, h * 0.45, 240);
-      rad.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+      rad.addColorStop(0, creatorLook === 'truecrime' ? 'rgba(239, 68, 68, 0.35)' : 'rgba(16, 185, 129, 0.35)');
       rad.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = rad; g.fillRect(0, 0, w, h);
 
-      // Headline badge
-      const title = (document.getElementById('creatorSelectedTitle').value.trim() || 'YOU QUIT!').toUpperCase();
-      const punch = title.includes('RESIGN') || title.includes('QUIT') ? 'YOU QUIT!' : title.split(' ').slice(0, 3).join(' ');
+      const title = getActiveCreatorTopic().toUpperCase();
+      const words = title.split(/\s+/);
+      const punch = words.slice(0, 3).join(' ');
       g.fillStyle = '#facc15';
-      g.font = '900 68px Inter, sans-serif';
-      g.fillText(punch, 36, 125);
+      g.font = '900 46px Inter, sans-serif';
+      g.fillText(punch, 32, 118, w - 64);
 
       g.fillStyle = '#ffffff';
-      g.font = '800 22px Inter, sans-serif';
-      const sub = title.length > 52 ? title.slice(0, 52) + '...' : title;
-      g.fillText(sub, 36, 172);
+      g.font = '800 20px Inter, sans-serif';
+      const sub = title.length > 54 ? title.slice(0, 54) + '...' : title;
+      g.fillText(sub, 32, 165, w - 64);
 
-      // Style pill
-      g.fillStyle = 'rgba(16,185,129,0.9)';
-      g.fillRect(36, 290, 210, 34);
+      g.fillStyle = 'rgba(16,185,129,0.92)';
+      g.fillRect(32, 292, 230, 34);
       g.fillStyle = '#04120c';
-      g.font = '900 14px Inter, sans-serif';
-      g.fillText(`CINEFLOW • ${creatorLook.toUpperCase()}`, 48, 312);
+      g.font = '900 13px Inter, sans-serif';
+      g.fillText(`CINEFLOW • ${creatorLook.toUpperCase()}`, 44, 314);
     }
 
     function downloadCreatorThumbnail() {
@@ -1998,31 +2082,49 @@
 
       const panel = document.getElementById('creatorProductionPanel');
       panel.classList.remove('hidden'); panel.classList.add('flex');
-      const title = document.getElementById('creatorSelectedTitle').value.trim() || 'CineFlow AI Video';
+      const title = getActiveCreatorTopic();
       document.getElementById('creatorProdTitle').textContent = title;
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       const steps = [
         { id: 'prodStep-1', label: '1. Script & Voice ✓', status: 'Locking narrator timing...' },
-        { id: 'prodStep-2', label: '2. Character Bible ✓', status: 'Building consistent character portraits...' },
-        { id: 'prodStep-3', label: '3. Scene Prompts ✓', status: 'Generating scene-by-scene visual prompts...' },
+        { id: 'prodStep-2', label: '2. Character Bible ✓', status: 'Building topic-matched characters...' },
+        { id: 'prodStep-3', label: '3. Scene Prompts ✓', status: 'Generating scene-by-scene storyboard...' },
         { id: 'prodStep-4', label: '4. Render & SEO Pack ✓', status: 'Completed ✓ Saved to Projects!' }
       ];
 
       for (let i = 0; i < steps.length; i++) {
         document.getElementById('creatorProdStatus').textContent = steps[i].status;
-        await new Promise(r => setTimeout(r, 420));
+        await new Promise(r => setTimeout(r, 380));
         const el = document.getElementById(steps[i].id);
         el.textContent = steps[i].label;
         el.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500 text-emerald-300';
       }
 
-      // Populate Character Bible
-      const charBible = [
-        { name: 'Narrator (Protagonist)', desc: 'Late 20s, composed posture, tailored charcoal blazer, tired yet determined eyes, holding lanyard badge.' },
-        { name: 'HR Director', desc: 'Mid 40s, crisp corporate suit, rehearsed smile, holding glossy presentation tablet in glass conference room.' },
-        { name: 'The Newcomer', desc: 'Early 30s, overly confident stance, brand-new executive office keycard, standing beside projector screen.' }
+      const scriptText = document.getElementById('creatorFullScriptTextarea').value.trim();
+      let pkg = null;
+      try {
+        const res = await fetch(`${workerBaseUrl}/creator/produce-package`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title,
+            script: scriptText,
+            look: creatorLook,
+            aspect: creatorAspect,
+            niche: document.getElementById('creatorNiche').value
+          })
+        });
+        if (res.ok) pkg = await res.json();
+      } catch (e) {}
+
+      const sentences = scriptText.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 12);
+      const charBible = (pkg && Array.isArray(pkg.characters) && pkg.characters.length) ? pkg.characters : [
+        { name: 'Primary Subject', desc: `Central figure of "${title}", styled in ${creatorLook} aesthetic with consistent framing.` },
+        { name: 'Key Setting & Evidence', desc: `Atmospheric environment anchoring the turning point of "${title}".` },
+        { name: 'Narrator Perspective', desc: `Analytical point-of-view guiding viewers through the core revelation.` }
       ];
+
       document.getElementById('creatorCharBibleList').innerHTML = charBible.map(c => `
         <div class="bg-[#141824] border border-[#262e45] rounded-lg p-2.5">
           <div class="font-black text-white">${c.name}</div>
@@ -2030,13 +2132,13 @@
         </div>
       `).join('');
 
-      // Populate Scene Prompts from Script sentences
-      const sentences = document.getElementById('creatorFullScriptTextarea').value.trim().split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 12);
+      const aiSceneMap = (pkg && Array.isArray(pkg.scene_prompts)) ? pkg.scene_prompts : [];
       creatorGeneratedPrompts = sentences.map((s, idx) => ({
         scene: idx + 1,
         narration: s,
-        prompt: `[${creatorLook.toUpperCase()} • ${creatorAspect}] Cinematic lighting, consistent character design: ${s}`
+        prompt: (aiSceneMap[idx] && aiSceneMap[idx].visual_prompt) || `[${creatorLook.toUpperCase()} • ${creatorAspect}] ${title}: ${s}`
       }));
+
       document.getElementById('creatorScenePromptsList').innerHTML = creatorGeneratedPrompts.map(p => `
         <div class="bg-[#141824] border border-[#262e45] rounded-lg p-2.5">
           <div class="flex items-center justify-between text-[10px] font-black text-indigo-300 mb-0.5">
@@ -2047,18 +2149,17 @@
         </div>
       `).join('');
 
-      aiMinutes = Math.max(0, aiMinutes - 5);
-      saveProjectToLibrary(`${document.getElementById('creatorProjectName').value || 'ai_creator_video'}.mp4`, title.toUpperCase(), null);
+      aiMinutes = Math.max(0, aiMinutes - 3);
+      saveProjectToLibrary(`${document.getElementById('creatorProjectName').value || 'cineflow_ai_video'}.mp4`, title.toUpperCase(), null);
       updateAllBalances();
       playCashoutSfx(true);
 
-      // Reveal & auto-start the live Rendered Video Sample Player
       initAndPlayCreatorVideoSample();
-      showToast('Video sample rendered! Playing preview below.', 'win');
+      showToast(`Rendered "${title}"! Playing multi-scene preview below.`, 'win');
     }
 
     // =========================================================================
-    // 2C. LIVE MULTI-SCENE VIDEO SAMPLE PLAYER & .WEBM EXPORTER
+    // 2C. DYNAMIC MULTI-SCENE STORYBOARD VIDEO PLAYER & .WEBM EXPORTER
     // =========================================================================
     let creatorPlayerState = {
       playing: false,
@@ -2079,7 +2180,6 @@
       box.classList.remove('hidden');
       box.classList.add('flex');
 
-      // Match canvas dimensions to selected aspect ratio (16:9 or 9:16)
       if (creatorAspect === '9:16') {
         canvasEl.width = 360;
         canvasEl.height = 640;
@@ -2089,7 +2189,7 @@
       }
       document.getElementById('creatorPlayerAspectTag').textContent = `${creatorAspect} • ${creatorLook.toUpperCase()}`;
 
-      // Load first user-uploaded reference image if available
+      // Only use user reference image if they explicitly uploaded one in Step 4
       creatorPlayerState.refImageObj = null;
       const firstRef = creatorRefImages.style[0] || creatorRefImages.character[0] || creatorRefImages.location[0];
       if (firstRef && firstRef.url) {
@@ -2100,7 +2200,7 @@
 
       creatorPlayerState.scenes = creatorGeneratedPrompts.length
         ? creatorGeneratedPrompts
-        : [{ scene: 1, narration: 'Welcome to your CineFlow AI video sample.', prompt: 'Cinematic opening scene' }];
+        : [{ scene: 1, narration: getActiveCreatorTopic(), prompt: 'Opening scene' }];
 
       restartCreatorVideoPlayback();
     }
@@ -2145,14 +2245,15 @@
     function drawCreatorSceneToCanvas(c, g, sceneIdx, sceneProgress, totalScenes, sceneObj) {
       const w = c.width, h = c.height;
       const palettes = [
-        ['#141133', '#0d2238'],
-        ['#1c112b', '#0c2724'],
-        ['#1f131b', '#10182b'],
-        ['#0f1f2e', '#1a1230']
+        ['#141133', '#0d2238', '#38bdf8'],
+        ['#1f0f1d', '#0f172a', '#f43f5e'],
+        ['#0d2420', '#111827', '#10b981'],
+        ['#1e1633', '#090d16', '#a855f7'],
+        ['#23180d', '#0f172a', '#f59e0b']
       ];
       const pal = palettes[sceneIdx % palettes.length];
 
-      // 1. Background (Uploaded Ref Image with Ken Burns zoom OR Procedural Visual Look)
+      // 1. Dynamic Scene Background (Custom uploaded ref image OR Distinct AI Storyboard Environment per scene)
       if (creatorPlayerState.refImageObj && creatorPlayerState.refImageObj.complete && creatorPlayerState.refImageObj.naturalWidth > 0) {
         const zoom = 1.0 + sceneProgress * 0.1;
         const dw = w * zoom, dh = h * zoom;
@@ -2161,60 +2262,76 @@
         g.fillRect(0, 0, w, h);
       } else {
         const bg = g.createLinearGradient(0, 0, w, h);
-        bg.addColorStop(0, creatorLook === 'truecrime' ? '#190b0f' : pal[0]);
-        bg.addColorStop(1, creatorLook === 'stickman' ? '#13242e' : pal[1]);
+        bg.addColorStop(0, creatorLook === 'truecrime' ? '#1c0a10' : pal[0]);
+        bg.addColorStop(1, creatorLook === 'stickman' ? '#122632' : pal[1]);
         g.fillStyle = bg;
         g.fillRect(0, 0, w, h);
 
-        // Animated spotlight / Ken Burns glow
-        const cx = w * (0.35 + sceneProgress * 0.3);
-        const cy = h * 0.42;
+        // Moving atmospheric spotlight unique to each scene
+        const cx = w * (0.28 + ((sceneIdx % 3) * 0.18) + sceneProgress * 0.16);
+        const cy = h * 0.40;
         const rad = g.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.55);
-        rad.addColorStop(0, creatorLook === 'truecrime' ? 'rgba(239,68,68,0.28)' : 'rgba(16,185,129,0.26)');
+        rad.addColorStop(0, creatorLook === 'truecrime' ? 'rgba(239,68,68,0.28)' : 'rgba(56,189,248,0.24)');
         rad.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = rad;
         g.fillRect(0, 0, w, h);
-      }
 
-      // 2. Style-specific visual illustration
-      if (creatorLook === 'stickman') {
-        const sx = w * 0.5, sy = h * 0.42;
-        const wave = Math.sin(sceneProgress * Math.PI * 4) * 14;
-        g.strokeStyle = '#f8fafc';
-        g.lineWidth = 4;
-        g.lineCap = 'round';
-        // Head
-        g.beginPath(); g.arc(sx, sy - 46, 18, 0, Math.PI * 2); g.stroke();
-        // Body
-        g.beginPath(); g.moveTo(sx, sy - 28); g.lineTo(sx, sy + 24); g.stroke();
-        // Animated gesturing arms
-        g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(sx - 34, sy + 4 + wave); g.stroke();
-        g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(sx + 36, sy - 8 - wave); g.stroke();
-        // Legs
-        g.beginPath(); g.moveTo(sx, sy + 24); g.lineTo(sx - 22, sy + 64); g.stroke();
-        g.beginPath(); g.moveTo(sx, sy + 24); g.lineTo(sx + 22, sy + 64); g.stroke();
-      } else {
-        // Subtle animated floating cinematic dust particles
-        g.fillStyle = 'rgba(255,255,255,0.18)';
-        for (let i = 0; i < 12; i++) {
-          const px = ((i * 83 + sceneProgress * 60) % w);
-          const py = ((i * 57 + sceneIdx * 31) % (h * 0.75));
-          g.beginPath(); g.arc(px, py, 2 + (i % 3), 0, Math.PI * 2); g.fill();
+        // Draw distinct storyboard visual illustration per scene
+        const centerX = w * 0.5, centerY = h * 0.40;
+        const panX = (sceneProgress - 0.5) * 28;
+        g.save();
+        g.translate(panX, 0);
+
+        if (creatorLook === 'stickman') {
+          const wave = Math.sin(sceneProgress * Math.PI * 4) * 14;
+          g.strokeStyle = '#f8fafc';
+          g.lineWidth = 4;
+          g.lineCap = 'round';
+          g.beginPath(); g.arc(centerX, centerY - 46, 18, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.moveTo(centerX, centerY - 28); g.lineTo(centerX, centerY + 24); g.stroke();
+          g.beginPath(); g.moveTo(centerX, centerY - 14); g.lineTo(centerX - 34, centerY + 4 + wave); g.stroke();
+          g.beginPath(); g.moveTo(centerX, centerY - 14); g.lineTo(centerX + 36, centerY - 8 - wave); g.stroke();
+          g.beginPath(); g.moveTo(centerX, centerY + 24); g.lineTo(centerX - 22, centerY + 64); g.stroke();
+          g.beginPath(); g.moveTo(centerX, centerY + 24); g.lineTo(centerX + 22, centerY + 64); g.stroke();
+        } else if (creatorLook === 'truecrime') {
+          // Evidence board / waveform / timeline visual
+          g.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+          g.lineWidth = 2;
+          g.strokeRect(centerX - 110, centerY - 58, 220, 110);
+          g.fillStyle = 'rgba(239, 68, 68, 0.16)';
+          g.fillRect(centerX - 110, centerY - 58, 220, 110);
+          // Animated audio/signal pulse bars
+          for (let b = -8; b <= 8; b++) {
+            const amp = 12 + Math.abs(Math.sin(sceneProgress * 10 + b * 0.7 + sceneIdx)) * 34;
+            g.fillStyle = '#fca5a5';
+            g.fillRect(centerX + b * 11 - 3, centerY - amp / 2, 6, amp);
+          }
+        } else {
+          // Cinematic geometric horizon + parallax architectural silhouette
+          g.strokeStyle = pal[2];
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(centerX, centerY, 54 + sceneProgress * 12, 0, Math.PI * 2);
+          g.stroke();
+
+          g.fillStyle = 'rgba(255,255,255,0.08)';
+          for (let k = -2; k <= 2; k++) {
+            const bh = 45 + ((sceneIdx + Math.abs(k)) % 3) * 24;
+            g.fillRect(centerX + k * 46 - 16, centerY + 48 - bh, 32, bh);
+          }
         }
-        // Subtle film frame badge
-        g.strokeStyle = 'rgba(255,255,255,0.12)';
-        g.lineWidth = 1.5;
-        g.strokeRect(18, 18, w - 36, h - 36);
+        g.restore();
       }
 
-      // 3. Top HUD Pill (Scene Number & Brand)
-      g.fillStyle = 'rgba(0,0,0,0.65)';
-      g.fillRect(24, 24, 155, 28);
+      // 2. Top HUD Pill (Scene Number & Active Title)
+      g.fillStyle = 'rgba(0,0,0,0.72)';
+      g.fillRect(20, 20, Math.min(w - 40, 320), 28);
       g.fillStyle = '#34d399';
       g.font = '800 11px Inter, sans-serif';
-      g.fillText(`CINEFLOW • SCENE ${sceneIdx + 1}/${totalScenes}`, 34, 42);
+      const topicShort = getActiveCreatorTopic().toUpperCase().slice(0, 28);
+      g.fillText(`SCENE ${sceneIdx + 1}/${totalScenes} • ${topicShort}`, 30, 38);
 
-      // 4. Burned-in Kinetic Word Captions (if enabled)
+      // 3. Burned-in Kinetic Word Captions (strictly from the active script sentence)
       const showCaptions = document.getElementById('creatorCaptionsToggle')?.checked !== false;
       if (showCaptions && sceneObj && sceneObj.narration) {
         const words = sceneObj.narration.split(/\s+/);
@@ -2223,17 +2340,17 @@
         const visibleWords = words.slice(chunkStart, chunkStart + 6).join(' ');
 
         const boxH = 56;
-        const boxY = h - boxH - 26;
-        g.fillStyle = 'rgba(8, 10, 16, 0.84)';
-        g.fillRect(24, boxY, w - 48, boxH);
-        g.strokeStyle = 'rgba(250, 204, 21, 0.7)';
+        const boxY = h - boxH - 24;
+        g.fillStyle = 'rgba(8, 10, 16, 0.86)';
+        g.fillRect(20, boxY, w - 40, boxH);
+        g.strokeStyle = 'rgba(250, 204, 21, 0.75)';
         g.lineWidth = 2;
-        g.strokeRect(24, boxY, w - 48, boxH);
+        g.strokeRect(20, boxY, w - 40, boxH);
 
         g.fillStyle = '#fde047';
-        g.font = w < 420 ? '900 15px Inter, sans-serif' : '900 18px Inter, sans-serif';
+        g.font = w < 420 ? '900 14px Inter, sans-serif' : '900 17px Inter, sans-serif';
         g.textAlign = 'center';
-        g.fillText(visibleWords.toUpperCase(), w / 2, boxY + 34, w - 72);
+        g.fillText(visibleWords.toUpperCase(), w / 2, boxY + 34, w - 64);
         g.textAlign = 'left';
       }
     }
@@ -2249,7 +2366,6 @@
       let elapsed = now - creatorPlayerState.startTime;
 
       if (elapsed >= totalDuration) {
-        // Loop cleanly
         creatorPlayerState.startTime = now;
         creatorPlayerState.lastSpokenScene = -1;
         elapsed = 0;
@@ -2659,7 +2775,7 @@
     }
     function claimCreatorBounty() { recordEarning('9:16 Viral Short Distribution Bounty', 2500); playCashoutSfx(true); showToast(`Published! +${formatMoney(2500)} credited!`, 'win'); }
     function claimLocalizationBounty() { recordEarning('EU Multi-Language Subtitle Bounty', 5000); playCashoutSfx(true); showToast(`Localization Verified! +${formatMoney(5000)} credited!`, 'win'); }
-    function copyReferralLink() { copyTextToClipboard('https://cineflow.mctouchintelligence.eu/?mode=enterprise&ref=founder-studio'); playClickSfx(); showToast('Partner referral link copied!', 'info'); }
+    function copyReferralLink() { copyTextToClipboard('https://mctouchmedia.com/?mode=enterprise&ref=founder-studio'); playClickSfx(); showToast('Partner referral link copied!', 'info'); }
     function purchasePlan(name, eurCost, minsAdded) {
       const ngnCost = eurCost * EUR_RATE;
       if (ngnCost > balanceNGN) { showToast(`Top up your wallet (${formatMoney(ngnCost)} needed)`, 'error'); return openCashier('deposit'); }

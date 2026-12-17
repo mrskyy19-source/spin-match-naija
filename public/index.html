@@ -3000,29 +3000,97 @@ body.rail-collapsed .rail-item{justify-content:center}
 
     $('#flGenerateBtn')?.addEventListener('click', async () => {
       syncCreatorInputs();
-      state.activeVoiceId = state.facelessVoice;
-      state.editorVoText = state.facelessScript || state.creatorTitle;
+      const baseTitle = (state.creatorTitle || state.creatorNiche || 'Viral AI Video').trim();
+      const scriptText = (state.facelessScript || '').trim() ||
+        `Stop scrolling—most people miss this exact pattern in ${baseTitle}. We studied the pacing, hook velocity, and visual cadence from your reference link and rebuilt it for ${state.facelessRatio} retention. First, hit the viewer with an unresolved curiosity gap in the opening three seconds. Second, cut to a fresh visual beat on every sentence. Finally, close with a tight payoff that drives rewatches and shares.`;
+
+      const remixTitle = baseTitle.startsWith('Remix:') ? baseTitle : `Remix: ${baseTitle}`;
+      const voiceObj = VOICE_CAST.find(v => v.id === state.facelessVoice) || VOICE_CAST[0];
+      const thumbUrl = state.creatorExtracted?.thumbUrl || '';
+      const jobId = 'CF-' + Math.floor(9100 + Math.random() * 899);
+
+      // Update editor state with the newly created viral lookalike video
+      state.activeVoiceId = voiceObj.id;
+      state.editorVoText = scriptText;
       state.editorRatio = state.facelessRatio;
       state.editorShowCaptions = state.creatorBurnCaptions;
+      state.facelessScript = scriptText;
+      state.rawFootageName = `${(state.creatorSlug || 'viral_remix').replace(/[^a-z0-9_-]+/gi, '_')}_${state.facelessRatio.replace(':', 'x')}.mp4`;
+      state.rawShorts = [
+        { id: 'sh1', tag: 'LOOKALIKE HOOK #1', score: '97/100', range: '00:00 – 00:18', title: baseTitle.toUpperCase().slice(0, 60) },
+        { id: 'sh2', tag: 'PATTERN INTERRUPT #2', score: '94/100', range: '00:19 – 00:38', title: `THE SECRET BEHIND ${state.creatorNiche.toUpperCase()}` },
+        { id: 'sh3', tag: 'PAYOFF & CTA #3', score: '92/100', range: '00:39 – 00:58', title: `WHY THIS ${state.facelessRatio} CUT OUTPERFORMS THE ORIGINAL` }
+      ];
+
+      // Replace sequence clips with the generated viral lookalike cut
+      const scenes = scriptText.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).slice(0, 4);
+      const sceneWidth = Math.max(18, Math.floor(96 / Math.max(1, scenes.length)));
+      const generatedClips = scenes.map((s, i) => ({
+        id: 'cgen_' + Date.now() + '_' + i,
+        track: i % 2 === 0 ? 'Video V1' : 'B-Roll V2',
+        name: `Scene_${i + 1}_${s.split(/\s+/).slice(0, 3).join('_')}.mp4`,
+        start: i * sceneWidth,
+        width: sceneWidth,
+        kind: i % 2 === 0 ? '' : 'ghost',
+        mediaType: thumbUrl ? 'image' : 'placeholder',
+        url: thumbUrl,
+        volume: 1,
+        speed: 1
+      }));
+      generatedClips.push(
+        { id: 'ccap_' + Date.now(), track: 'Captions S1', name: 'Viral_Lookalike_Captions.srt', start: 0, width: 96, kind: 'caption', mediaType: 'caption', text: scriptText },
+        { id: 'cvo_' + Date.now(), track: 'Voice A1', name: `${voiceObj.name.replace(/\s+/g, '_')}_VO.wav`, start: 0, width: 96, kind: 'audio', mediaType: 'vo', voiceId: voiceObj.id, volume: 1 }
+      );
+      state.clips = generatedClips;
+      state.selectedClipId = generatedClips[0]?.id || null;
+      state.playheadPct = 0;
+
+      // Save to Projects and Render Queue
+      state.projects.unshift({
+        id: 'p' + Date.now(),
+        title: remixTitle,
+        channel: 'McTouch Media',
+        status: 'Ready',
+        viral: state.creatorExtracted?.score || 94,
+        retention: 82,
+        views: 'NEW',
+        duration: state.facelessRatio === '9:16' ? '00:58' : '03:12',
+        updated: 'Just now',
+        ratio: state.facelessRatio
+      });
+      state.renders.unshift({
+        id: jobId,
+        project: remixTitle,
+        codec: `H.265 10-bit (${state.facelessRatio})`,
+        region: REGIONS[state.regionIdx],
+        progress: 100,
+        status: 'Completed',
+        eta: 'Done'
+      });
+      updateBadges();
 
       try {
         await apiFetch('/creator/produce-package', {
           method: 'POST',
           body: JSON.stringify({
             slug: state.creatorSlug,
-            title: state.creatorTitle,
+            title: remixTitle,
             niche: state.creatorNiche,
             look: state.creatorLook,
             ratio: state.facelessRatio,
-            voice: state.facelessVoice,
-            script: state.facelessScript
+            voice: voiceObj.id,
+            script: scriptText,
+            sourceUrl: state.creatorYoutubeUrl
           })
         });
-        toast('Production Package Dispatched', 'Opening Timeline Studio with your script, voice & attached videos.', 'ok');
-      } catch (_) {
-        toast('Loaded into Timeline Studio', 'Your script, narrator & attached videos are ready to edit live.', 'ok');
-      }
+      } catch (_) {}
+
+      toast('Viral Lookalike Video Created', `${remixTitle} loaded into Timeline Studio with ${scenes.length} scenes & ${voiceObj.name} voiceover.`, 'ok');
       navigate('editor');
+    });
+
+    $('#crSendCutBtn')?.addEventListener('click', () => {
+      $('#flGenerateBtn')?.click();
     });
 
     // ============ VOICE CAST & MEDIA EVENTS ============
